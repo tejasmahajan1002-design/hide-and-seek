@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131f">
+  <title>Shadow Tag · Multiplayer Hide & Seek</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="brand"><span class="mark">◈</span> SHADOW<span class="accent">TAG</span></div><span class="online"><i></i> Multiplayer arena</span></header>
+  <main>
+    <section id="intro" class="intro">
+      <div class="eyebrow">ARCADE / HIDE & SEEK</div>
+      <h1>Hide smart.<br><span>Tag fast.</span></h1>
+      <p>Invite your friends into the arena. One seeker, a crowd of hiders, and plenty of places to disappear.</p>
+      <div class="form">
+        <label for="name">Your player name</label>
+        <input id="name" maxlength="18" placeholder="Enter your name" autocomplete="nickname">
+        <button id="create" class="primary">Create a room <span>→</span></button>
+        <div class="divider"><span>or join friends</span></div>
+        <div class="join"><input id="code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocomplete="off"><button id="join">Join</button></div>
+        <p id="error" role="alert"></p>
+      </div>
+    </section>
+    <section class="arena">
+      <div class="arena-head"><div><div class="eyebrow">LIVE PLAYFIELD</div><h2>Neon Courtyard</h2></div><span id="badge" class="badge">Preview</span></div>
+      <div class="canvas-wrap"><canvas id="field" width="1000" height="650" aria-label="Top-down game arena"></canvas></div>
+      <div id="previewHelp" class="help"><span>◉ &nbsp; 2–8 players</span><span>◷ &nbsp; 90 second rounds</span></div>
+      <div id="game" hidden>
+        <div class="statusbar"><div><small>ROOM CODE</small><strong id="roomCode"></strong></div><button id="copy">Copy invite</button><div class="clock"><small>ROUND</small><strong id="timer">Lobby</strong></div></div>
+        <div id="message" class="message"></div>
+        <div class="actions"><button id="start" class="primary">Start round</button><button id="leave">Leave room</button></div>
+        <div id="touch" class="touch"><div class="pad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="tag">TAG</button></div>
+        <div class="help">Move with WASD / arrow keys or the pad. Seeker taps or clicks to tag.</div>
+        <div id="roster"></div>
+      </div>
+    </section>
+    <section class="rules"><div><b>01</b><span><strong>Gather</strong>Share your room code with friends.</span></div><div><b>02</b><span><strong>Hide</strong>Use the walls and crates as cover.</span></div><div><b>03</b><span><strong>Tag</strong>Only a successful seeker hit earns a point.</span></div></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
